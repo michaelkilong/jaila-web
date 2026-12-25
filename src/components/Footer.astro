@@ -1,0 +1,28 @@
+---
+import { site, nav } from '../data/site.js';
+const links = [...nav, { href: '/terms/', label: 'Terms' }, { href: '/privacy/', label: 'Privacy' },
+  { href: site.license, label: 'License (AGPL-3.0)' }, { href: `mailto:${site.email}`, label: 'Contact' }];
+---
+<footer>
+  <div class="logo">{site.name}<span>.Ai</span></div>
+  <p>{site.tagline}</p>
+  <div class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+  <div class="social">
+    <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+  <p class="credit">
+    A <a href={site.ownerUrl} target="_blank" rel="noopener noreferrer">{site.owner}</a> product · © 2026 · Code licensed AGPL-3.0
+  </p>
+</footer>
+
+<style>
+  footer { padding: 56px 24px; text-align: center; border-top: 1px solid var(--border); }
+  .logo { font-family: var(--display); font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .logo span { color: var(--copper); }
+  p { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .links, .social { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 22px; font-size: 14px; font-weight: 500; }
+  .social { margin-top: 22px; }
+  .social a { color: var(--text); }
+  .credit { margin: 28px 0 0; font-size: 13px; }
+</style>

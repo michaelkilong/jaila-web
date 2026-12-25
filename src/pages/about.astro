@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import { site } from '../data/site.js';
+---
+<Base title="About" description="Why Jaila.Ai exists, who makes it and how it works.">
+  <div class="container">
+    <header class="page-head">
+      <h1>About Jaila.Ai</h1>
+      <p>An Android app that splits a song into vocals and music, on your phone.</p>
+    </header>
+    <section class="section">
+      <h2>Why we built it</h2>
+      <p>Singers, cover artists and producers often need an instrumental. Many tools ask for a monthly fee and want you to upload your files first. We wanted a free tool that keeps your audio with you.</p>
+    </section>
+    <section class="section">
+      <h2>Who makes it</h2>
+      <p>Jaila.Ai is a product of <a href={site.ownerUrl} target="_blank" rel="noopener noreferrer">{site.owner}</a>.</p>
+      <p>The code is open-source under the <a href={site.license}>GNU AGPL 3.0</a>. You can read it, check it or build it yourself on <a href={site.repo}>GitHub</a>.</p>
+      <p>Questions or ideas: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </section>
+    <HowItWorks />
+  </div>
+</Base>

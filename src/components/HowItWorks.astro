@@ -1,0 +1,25 @@
+---
+const cards = [
+  ['1. Source separation model', 'A neural network called MDX-Net has learned from many songs what a human voice looks like on a spectrogram, a picture of sound. It picks out the voice, and what remains is the music.'],
+  ['2. ONNX Runtime', 'The model is in the ONNX format and runs with ONNX Runtime on your phone. It uses Android’s hardware acceleration where that works, and the processor where it does not.'],
+  ['3. Small pieces, blended', 'Your phone may not have enough memory for a whole song at once. Jaila works through it about 6 seconds at a time and joins the pieces back together. Higher quality settings overlap them for smoother joins.'],
+  ['4. Offline and private', 'The standard model ships inside the app, and your audio is never uploaded. Internet is used only if you download the Advanced model or send a report.'],
+];
+---
+<section class="section" id="tech">
+  <h2>How it works</h2>
+  <p>How can an app do this without paying for cloud servers? It uses <strong>on-device machine learning</strong>.</p>
+  <div class="grid">
+    {cards.map(([title, text]) => (
+      <div class="card"><h3>{title}</h3><p>{text}</p></div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; color: var(--sage); }
+  .card p { font-size: 15px; margin: 0; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>

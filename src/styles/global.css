@@ -1,0 +1,36 @@
+:root {
+  --bg: #000; --surface: #111; --surface-2: #1a1a1a; --border: rgba(255,255,255,.1);
+  --text: #f5f5f5; --muted: #a3a3a3; --copper: #e8825a; --sage: #9db48f; --sage-dim: rgba(157,180,143,.15);
+  --display: 'Space Grotesk', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: var(--copper); text-decoration: none; transition: opacity .2s; }
+a:hover { opacity: .8; }
+h1, h2 { font-family: var(--display); }
+main { padding-top: 64px; min-height: 70vh; }
+
+.container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+.page-head { padding: 72px 0 40px; }
+.page-head h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.15; letter-spacing: -1px; margin-bottom: 12px; }
+.page-head p { color: var(--muted); font-size: 18px; }
+.section { padding: 52px 0; border-top: 1px solid var(--border); }
+.section h2 { font-size: clamp(24px, 4.5vw, 32px); line-height: 1.25; letter-spacing: -.5px; margin-bottom: 20px; }
+.section p, .section li { font-size: 17px; color: var(--muted); line-height: 1.7; }
+.section p, .section ul { margin-bottom: 18px; }
+.section ul { padding-left: 22px; }
+.section strong { color: var(--text); font-weight: 500; }
+.section a { overflow-wrap: anywhere; }
+.legal .section { padding: 34px 0; }
+.legal .section h2 { font-size: 22px; margin-bottom: 14px; }
+
+.quote { background: var(--surface); border-left: 4px solid var(--copper); padding: 24px 28px;
+  border-radius: 0 12px 12px 0; margin: 32px 0; font-size: 20px; line-height: 1.5; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--copper);
+  color: #000; font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: .08em;
+  text-transform: uppercase; padding: 18px 44px; border-radius: 999px; transition: transform .2s, filter .2s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.1); opacity: 1; }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Terms of Use" description="The terms for using the Jaila.Ai app and website.">
+  <div class="container legal">
+    <header class="page-head"><h1>Terms of Use</h1><p>Last updated 25 December 2026</p></header>
+    <section class="section">
+      <h2>1. About these terms</h2>
+      <p>Jaila.Ai is a product of {site.owner}. By using the app or this website you accept these terms. If you do not accept them, please do not use them.</p>
+    </section>
+    <section class="section">
+      <h2>2. The app and its license</h2>
+      <p>Jaila.Ai is free. Its code is licensed under the <a href={site.license}>GNU Affero General Public License 3.0</a>. Nothing in these terms limits the rights that license gives you. Third-party libraries and models keep their own licenses, listed in the app.</p>
+    </section>
+    <section class="section">
+      <h2>3. Your music</h2>
+      <p>You are responsible for the songs you process and what you do with the results. Separating a song does not give you any rights to it. Performing, sharing, publishing or selling the result may need permission from the copyright owner.</p>
+    </section>
+    <section class="section">
+      <h2>4. Beta software</h2>
+      <p>The app is in beta. It can crash, give imperfect results or change. Keep your own copy of anything important.</p>
+    </section>
+    <section class="section">
+      <h2>5. No warranty and limited liability</h2>
+      <p>The app and website are provided as they are, without any warranty. As far as the law allows, we are not liable for loss or damage that comes from using them.</p>
+    </section>
+    <section class="section">
+      <h2>6. Changes and law</h2>
+      <p>We may update these terms, and will change the date above when we do. These terms are governed by the laws of India.</p>
+    </section>
+    <section class="section">
+      <h2>7. Contact</h2>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </section>
+  </div>
+</Base>

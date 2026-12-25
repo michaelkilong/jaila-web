@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { changelog } from '../data/changelog.js';
+import { site } from '../data/site.js';
+---
+<Base title="Download" description="Get the latest Jaila.Ai beta for Android and see what changed.">
+  <div class="container">
+    <header class="page-head">
+      <h1>Download</h1>
+      <p>Beta for Android 10 or newer, 64-bit ARM phones and tablets.</p>
+    </header>
+    <section class="section">
+      <p><DownloadButton /></p>
+      <ul>
+        <li>Open the downloaded file and allow your browser to install it when Android asks.</li>
+        <li>If Android reports a package conflict with a very old version, uninstall that one first. Save any songs you want to keep before you do.</li>
+        <li>All releases are also on <a href={`${site.repo}/releases`}>GitHub</a>.</li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2>What changed</h2>
+      {changelog.map((r) => (
+        <article>
+          <h3>Version {r.version}</h3>
+          <ul>{r.changes.map((c) => <li>{c}</li>)}</ul>
+        </article>
+      ))}
+    </section>
+  </div>
+</Base>
+
+<style>
+  h3 { font-size: 18px; margin: 26px 0 8px; color: var(--sage); }
+</style>

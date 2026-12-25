@@ -1,0 +1,21 @@
+---
+import { site, nav } from '../data/site.js';
+---
+<nav>
+  <a class="brand" href="/">{site.name}<span>.Ai</span></a>
+  <div class="links">
+    {nav.map((l) => (
+      <a href={l.href} aria-current={Astro.url.pathname === l.href ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  nav { position: fixed; inset: 0 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; background: rgba(0,0,0,.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+  .brand { font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -.5px; color: var(--text); }
+  .brand span { color: var(--copper); }
+  .links { display: flex; gap: 22px; }
+  .links a { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .links a[aria-current] { color: var(--text); }
+</style>

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Privacy Policy" description="What Jaila.Ai and this website do with your data.">
+  <div class="container legal">
+    <header class="page-head"><h1>Privacy Policy</h1><p>Last updated 25 December 2026</p></header>
+    <section class="section">
+      <h2>In short</h2>
+      <p>Your audio stays on your device. The app has no accounts, ads, analytics or tracking.</p>
+    </section>
+    <section class="section">
+      <h2>What the app stores on your device</h2>
+      <ul>
+        <li>Your settings.</li>
+        <li>Separated songs and a list of their names, until you delete them or uninstall the app.</li>
+        <li>Songs you download to your Music folder or another folder you pick. These stay after you uninstall.</li>
+        <li>Crash details, so you can choose to report a problem.</li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2>When the app uses the internet</h2>
+      <ul>
+        <li><strong>Advanced model:</strong> if you choose it, the app downloads it from GitHub. GitHub receives normal connection data such as your IP address.</li>
+        <li><strong>Bug reports and feedback:</strong> sent only when you tap Send. A report holds your message, app version, phone model, Android version, memory size, app settings and, after a problem, crash details. Your audio and song list are not attached.</li>
+      </ul>
+      <p>A report goes to us through your email app, which also shows us your email address, or through our report server hosted on Vercel and delivered by the email service Resend. We use reports to fix problems.</p>
+    </section>
+    <section class="section">
+      <h2>This website</h2>
+      <ul>
+        <li>No cookies and no analytics.</li>
+        <li>Hosted on Vercel, which processes connection data such as your IP address to serve pages.</li>
+        <li>Screenshots and the share image are hosted by ImgBB, and downloads by GitHub. They receive normal connection data when your browser loads them.</li>
+        <li>If you join the waitlist, your email address is collected through Formspree and used only for news about the launch.</li>
+      </ul>
+    </section>
+    <section class="section">
+      <h2>Your choices</h2>
+      <p>To have your waitlist email or a report you sent deleted, write to <a href={`mailto:${site.email}`}>{site.email}</a>. We keep them only as long as needed for the purpose above. We do not sell your data.</p>
+    </section>
+    <section class="section">
+      <h2>Changes</h2>
+      <p>If the app or website starts handling data differently, we will update this page and its date.</p>
+    </section>
+  </div>
+</Base>

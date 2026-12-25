@@ -1,0 +1,50 @@
+---
+import { site } from '../data/site.js';
+---
+<div class="waitlist" id="waitlist">
+  <p class="label">Get notified when we release on the Play Store</p>
+  <form id="waitlist-form" action={site.waitlistEndpoint} method="post">
+    <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required />
+    <button type="submit">Notify me</button>
+  </form>
+  <p class="note">We use your email only for launch news. <a href="/privacy/">Privacy</a></p>
+  <p class="status" id="waitlist-status" role="status"></p>
+</div>
+
+<script>
+  const form = document.getElementById('waitlist-form') as HTMLFormElement;
+  const status = document.getElementById('waitlist-status')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.textContent = '';
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      if (!res.ok) throw new Error('failed');
+      form.hidden = true;
+      status.textContent = "You're on the list. We'll email you when Jaila launches.";
+    } catch {
+      button.disabled = false;
+      button.textContent = 'Notify me';
+      status.textContent = 'Something went wrong. Please try again.';
+    }
+  });
+</script>
+
+<style>
+  .waitlist { max-width: 480px; margin: 0 auto 28px; }
+  .label { font-size: 13px; font-weight: 500; margin-bottom: 12px; }
+  form { display: flex; gap: 8px; }
+  form[hidden] { display: none; }
+  input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; color: var(--text); font: 15px 'Inter', sans-serif; }
+  input:focus-visible { outline: 2px solid var(--copper); }
+  button { background: var(--copper); color: #000; font: 600 15px 'Inter', sans-serif; padding: 14px 22px; border: 0;
+    border-radius: 10px; cursor: pointer; white-space: nowrap; }
+  button:disabled { opacity: .6; cursor: default; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .status { font-size: 14px; color: var(--sage); margin-top: 10px; }
+  @media (max-width: 440px) { form { flex-direction: column; } input { flex: none; } }
+</style>
