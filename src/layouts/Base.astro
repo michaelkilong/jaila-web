@@ -12,7 +12,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
 
 const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} — ${site.name}.Ai` : `${site.name}.Ai — Free, Open-Source Vocal Remover`;
+const fullTitle = title ? `${title} — ${site.name}.Ai` : `${site.name}.Ai (Jaila AI) — Free Vocal Remover App`;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>

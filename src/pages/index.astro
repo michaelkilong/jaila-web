@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import DownloadButton from '../components/DownloadButton.astro';
 import Waitlist from '../components/Waitlist.astro';
+import AboutJaila from '../components/AboutJaila.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import { site, screenshots } from '../data/site.js';
 
@@ -10,13 +11,14 @@ const appInfo = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: `${site.name}.Ai`,
+  alternateName: 'Jaila AI',
   description: site.description,
   url: site.url,
   downloadUrl: site.download,
   operatingSystem: 'Android 10+',
   applicationCategory: 'MultimediaApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  publisher: { '@type': 'Organization', name: site.owner, url: site.ownerUrl },
+  publisher: { '@type': 'Organization', name: site.owner, alternateName: 'eimi software', url: site.ownerUrl },
 };
 ---
 <Base>
@@ -60,7 +62,10 @@ const appInfo = {
     </div>
   </section>
 
-  <div class="container"><HowItWorks /></div>
+  <div class="container">
+    <HowItWorks />
+    <AboutJaila />
+  </div>
 </Base>
 
 <style>

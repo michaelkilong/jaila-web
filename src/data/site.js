@@ -9,7 +9,7 @@ export const site = {
   googleVerification: '7WRN40NrOZTDyBxicy2ilTc_SJfVFlewG1Buo4YBAC0',
   tagline: 'Free, open-source, offline vocal removal.',
   description:
-    'Your music. Your device. No subscriptions. A vocal remover that runs on your phone: free, open-source and private.',
+    'Jaila AI is a free vocal removal app for Android from eimi.software. Separate vocals and instrumentals on your phone, free and private.',
   ogImage: 'https://i.ibb.co/y1bC43y/73-BC91-E5-4-D4-B-4-AAA-B323-E4100-C33-D015.jpg',
   email: 'michaelkilongz@gmail.com',
   owner: 'eimi.software',
