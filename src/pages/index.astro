@@ -4,8 +4,23 @@ import DownloadButton from '../components/DownloadButton.astro';
 import Waitlist from '../components/Waitlist.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import { site, screenshots } from '../data/site.js';
+
+// Tells search engines that this page is about a free Android app.
+const appInfo = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: `${site.name}.Ai`,
+  description: site.description,
+  url: site.url,
+  downloadUrl: site.download,
+  operatingSystem: 'Android 10+',
+  applicationCategory: 'MultimediaApplication',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: site.owner, url: site.ownerUrl },
+};
 ---
 <Base>
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(appInfo)} />
   <header class="hero">
     <h1>Your music. Your device.<br /><span>No subscriptions.</span></h1>
     <p>A premium vocal remover that runs on your phone. Free, open-source and private, and the beta is ready to try right now.</p>

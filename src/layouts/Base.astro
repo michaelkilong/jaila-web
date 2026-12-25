@@ -11,7 +11,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} — ${site.name}.Ai` : `${site.name}.Ai — Free, Open-Source Vocal Remover`;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -22,7 +22,10 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+    <link rel="sitemap" href="/sitemap.xml" />
+    <slot name="head" />
     <link rel="icon" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
