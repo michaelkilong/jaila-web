@@ -6,7 +6,7 @@ export const site = {
   // The live address. Change it here if you add your own domain.
   url: 'https://jaila-ai.vercel.app',
   // Paste the code from Google Search Console between the quotes (only the content="..." part).
-  googleVerification: '',
+  googleVerification: '7WRN40NrOZTDyBxicy2ilTc_SJfVFlewG1Buo4YBAC0',
   tagline: 'Free, open-source, offline vocal removal.',
   description:
     'Your music. Your device. No subscriptions. A vocal remover that runs on your phone: free, open-source and private.',
