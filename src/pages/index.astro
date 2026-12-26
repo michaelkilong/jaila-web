@@ -23,6 +23,11 @@ const appInfo = {
 ---
 <Base>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(appInfo)} />
+  <div class="hero-wrap">
+  <picture class="backdrop" aria-hidden="true">
+    <source media="(min-width: 700px)" srcset="/hero-wide.jpg" />
+    <img src="/hero-phone.jpg" alt="" />
+  </picture>
   <header class="hero">
     <h1>Your music. Your device.<br /><span>No subscriptions.</span></h1>
     <p>A premium vocal remover that runs on your phone. Free, open-source and private, and the beta is ready to try right now.</p>
@@ -36,6 +41,7 @@ const appInfo = {
       <a href={site.repo} target="_blank" rel="noopener noreferrer">Follow the build on GitHub</a>
     </div>
   </header>
+  </div>
 
   <div class="container">
     <section class="section" id="problem">
@@ -69,16 +75,24 @@ const appInfo = {
 </Base>
 
 <style>
-  .hero { padding: 86px 24px 90px; text-align: center; max-width: 900px; margin: 0 auto;
-    background: radial-gradient(circle at 50% 0%, rgba(232,130,90,.12) 0%, transparent 60%); }
+  /* Photo behind the top section, fading into the page's black. */
+  .hero-wrap { position: relative; overflow: hidden; }
+  .backdrop, .backdrop img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .backdrop img { object-fit: cover; object-position: center top; }
+  .hero-wrap::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+    background:
+      radial-gradient(circle at 25% 0%, rgba(232,130,90,.18) 0%, rgba(232,130,90,0) 55%),
+      linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,.62) 35%, rgba(0,0,0,.85) 65%, #000 92%),
+      linear-gradient(to right, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.55) 100%); }
+  .hero { position: relative; z-index: 1; padding: 86px 24px 90px; text-align: center; max-width: 900px; margin: 0 auto; }
   h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; }
   h1 span { color: var(--copper); }
-  .hero > p { font-size: clamp(18px, 2.5vw, 22px); color: var(--muted); max-width: 700px; margin: 0 auto 36px; font-weight: 300; }
+  .hero > p { font-size: clamp(18px, 2.5vw, 22px); color: #d4d4d4; max-width: 700px; margin: 0 auto 36px; font-weight: 300; }
   .download { margin-bottom: 40px; }
   .beta { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
     color: var(--copper); margin-bottom: 14px; }
   .sub { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 28px; }
-  .sub a { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .sub a { color: #c4c4c4; font-size: 14px; font-weight: 500; }
   .gallery { padding: 70px 0; background: var(--surface); border-block: 1px solid var(--border); text-align: center; }
   .gallery h2 { font-size: 32px; margin-bottom: 30px; }
   .scroll { display: flex; gap: 24px; padding: 10px 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
