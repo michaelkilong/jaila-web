@@ -12,7 +12,7 @@ const host = new URL(site.url).host;
   <div class="actions">
     <a class="chrome" href={`intent://${host}/download/#Intent;scheme=https;package=com.android.chrome;end`} hidden>Open in Chrome</a>
     <button type="button" class="copy" hidden>Copy link</button>
-    <a class="anyway" href={site.download} hidden>Download anyway</a>
+    <a class="anyway" href={site.download} hidden>Download APK anyway</a>
   </div>
 </div>
 
@@ -57,9 +57,8 @@ const host = new URL(site.url).host;
       if (app) {
         e.preventDefault();
         title = `${app} can’t download the app.`;
-        text = apple
-          ? 'Jaila is for Android. Copy the link and open it on your Android phone.'
-          : 'Tap ⋮ or ··· and choose “Open in browser” or “Open in external browser”.';
+        // say nothing about Android here: the real browser checks the device next
+        text = 'Open this page in Chrome or another browser. Tap ⋮ or ··· and choose “Open in browser” or “Open in external browser”.';
         part('chrome').hidden = !android;
         copy.hidden = false;
       } else if (apple) {
@@ -67,6 +66,7 @@ const host = new URL(site.url).host;
         title = 'Jaila is for Android.';
         text = 'It won’t install on iPhone or iPad. Copy the link and open it on an Android phone.';
         copy.hidden = false;
+        part('anyway').hidden = false;
       } else if (!android) {
         e.preventDefault();
         title = 'This is an Android app.';
