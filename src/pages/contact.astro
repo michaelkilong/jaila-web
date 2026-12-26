@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Contact" description="Send a question, bug report or idea about Jaila.Ai.">
+  <div class="container">
+    <header class="page-head">
+      <h1>Contact us</h1>
+      <p>Questions, bugs or ideas. Write here and press Send.</p>
+    </header>
+    <section class="section">
+      <form id="contact-form" action={site.contactEndpoint} method="post">
+        <label>Name <input type="text" name="name" autocomplete="name" required maxlength="100" /></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required maxlength="200" /></label>
+        <label>Topic
+          <select name="topic">
+            <option>Question</option><option>Bug report</option><option>Feedback</option><option>Privacy or deletion</option><option>Other</option>
+          </select>
+        </label>
+        <label>Message <textarea name="message" rows="6" required maxlength="4000"></textarea></label>
+        <input type="hidden" name="_subject" value="Jaila website message" />
+        <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit">Send</button>
+        <p class="note">We use these details only to answer you. <a href="/privacy/">Privacy</a></p>
+      </form>
+      <p class="status" id="contact-status" role="status"></p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('contact-status')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.textContent = '';
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      if (!res.ok) throw new Error('failed');
+      form.hidden = true;
+      status.textContent = 'Message sent. We’ll reply by email.';
+    } catch {
+      button.disabled = false;
+      button.textContent = 'Send';
+      status.textContent = 'Could not send. Check your connection and try again. Your text is still here.';
+    }
+  });
+</script>
+
+<style>
+  form { display: flex; flex-direction: column; gap: 16px; max-width: 520px; }
+  form[hidden] { display: none; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+  input, select, textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; color: var(--text); font: 400 16px 'Inter', sans-serif; }
+  textarea { resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--copper); }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  button { background: var(--copper); color: #000; font: 600 16px 'Inter', sans-serif; padding: 15px; border: 0; border-radius: 10px; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .section .note { font-size: 13px; margin: 0; }
+  .section .status { color: var(--sage); margin: 14px 0 0; }
+</style>

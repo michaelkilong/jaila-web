@@ -20,6 +20,8 @@ export const site = {
   download: `${repo}/releases/latest/download/jaila-ai.apk`,
   license: `${repo}/blob/main/LICENSE`,
   waitlistEndpoint: 'https://formspree.io/f/xrpkoedw',
+  // Make a second form in Formspree and paste it here to keep messages apart from the waitlist.
+  contactEndpoint: 'https://formspree.io/f/xrpkoedw',
 };
 
 export const nav = [
