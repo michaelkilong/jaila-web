@@ -12,7 +12,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
 
 const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} — ${site.name}.Ai` : `${site.name}.Ai (Jaila AI) — Free Vocal Remover App`;
+const fullTitle = title ? `${title} — ${site.name}.Ai` : `${site.name}.Ai (Jaila AI) — Free Vocal Remover & Karaoke Maker`;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -31,6 +31,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${site.name}.Ai`} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />

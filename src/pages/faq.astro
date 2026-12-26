@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import { faq } from '../data/faq.js';
+---
+<Base title="How to Remove Vocals from a Song: FAQ" description="How to remove vocals, make karaoke and instrumental tracks, or extract acapella on Android with Jaila.Ai.">
+  <div class="container">
+    <header class="page-head">
+      <h1>Questions and answers</h1>
+      <p>Removing vocals, making karaoke and extracting acapella on your phone.</p>
+    </header>
+    {faq.map(([q, a]) => (
+      <section class="section"><h2>{q}</h2><p>{a}</p></section>
+    ))}
+    <section class="section"><p><DownloadButton /></p></section>
+  </div>
+</Base>
+
+<style>
+  .section { padding: 30px 0; }
+  .section h2 { font-size: 21px; margin-bottom: 10px; }
+</style>

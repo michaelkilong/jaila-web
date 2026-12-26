@@ -6,6 +6,15 @@ import AboutJaila from '../components/AboutJaila.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import { site, screenshots } from '../data/site.js';
 
+// The name Google should show above the search result.
+const siteInfo = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${site.name}.Ai`,
+  alternateName: 'Jaila AI',
+  url: `${site.url}/`,
+};
+
 // Tells search engines that this page is about a free Android app.
 const appInfo = {
   '@context': 'https://schema.org',
@@ -22,6 +31,7 @@ const appInfo = {
 };
 ---
 <Base>
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(siteInfo)} />
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(appInfo)} />
   <div class="hero-wrap">
   <picture class="backdrop" aria-hidden="true">
