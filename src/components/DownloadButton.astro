@@ -1,34 +1,40 @@
 ---
 import { site } from '../data/site.js';
 ---
+<a class="btn" href={site.download}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" /></svg>
+  Download
+</a>
 <div class="inapp" hidden>
   <p><strong>Instagram can’t download the app.</strong></p>
   <p class="android">Tap <strong>⋮</strong> at the top right, then <strong>Open in external browser</strong>.</p>
   <a class="chrome android" href={`intent://${new URL(site.url).host}/download/#Intent;scheme=https;package=com.android.chrome;end`}>Open in Chrome</a>
   <p class="other" hidden>Jaila is for Android. Open this site on your Android phone.</p>
 </div>
-<a class="btn" href={site.download}>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" /></svg>
-  Download
-</a>
 
 <script>
   // Only Instagram's built-in browser has "Instagram" in its user agent.
+  // There, tapping Download shows the hint, because Instagram cannot save the file.
   if (/Instagram/i.test(navigator.userAgent)) {
     const android = /Android/i.test(navigator.userAgent);
     document.querySelectorAll<HTMLElement>('.inapp').forEach((box) => {
-      box.hidden = false;
-      if (!android) {
-        box.querySelectorAll<HTMLElement>('.android').forEach((el) => (el.hidden = true));
-        box.querySelector<HTMLElement>('.other')!.hidden = false;
-      }
+      box.previousElementSibling!.addEventListener('click', (e) => {
+        e.preventDefault();
+        box.hidden = false;
+        if (!android) {
+          box.querySelectorAll<HTMLElement>('.android').forEach((el) => (el.hidden = true));
+          box.querySelector<HTMLElement>('.other')!.hidden = false;
+        }
+        box.scrollIntoView({ block: 'nearest' });
+      });
     });
   }
 </script>
 
 <style>
-  .inapp { max-width: 420px; margin: 0 auto 18px; padding: 16px 18px; text-align: center; background: var(--surface);
-    border: 1px solid var(--copper); border-radius: 14px; }
+  .inapp { max-width: 420px; margin: 18px auto 0; padding: 16px 18px; text-align: center; background: var(--surface);
+    border: 1px solid var(--copper); border-radius: 14px;
+    scroll-margin-top: 80px; }
   .inapp p { margin: 0 0 6px; font-size: 14px; line-height: 1.5; color: var(--text); }
   .chrome { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; text-decoration: underline; }
   .inapp [hidden], .inapp[hidden] { display: none; }

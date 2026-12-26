@@ -5,6 +5,7 @@ import Waitlist from '../components/Waitlist.astro';
 import AboutJaila from '../components/AboutJaila.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import { site, screenshots } from '../data/site.js';
+import androidIcon from '../assets/android.svg?raw';
 
 // The name Google should show above the search result.
 const siteInfo = {
@@ -42,7 +43,7 @@ const appInfo = {
     <h1>Your music. Your device.<br /><span>No subscriptions.</span></h1>
     <p>A premium vocal remover that runs on your phone. Free, open-source and private, and the beta is ready to try right now.</p>
     <div class="download">
-      <div class="beta">Try the Beta · Android</div>
+      <div class="beta">Try the Beta · <span class="os" role="img" aria-label="Android" set:html={androidIcon} /></div>
       <DownloadButton />
     </div>
     <Waitlist />
@@ -101,6 +102,7 @@ const appInfo = {
   .download { margin-bottom: 40px; }
   .beta { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
     color: var(--copper); margin-bottom: 14px; }
+  .os :global(svg) { width: 20px; height: 20px; fill: currentColor; vertical-align: -5px; }
   .sub { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 28px; }
   .sub a { color: #c4c4c4; font-size: 14px; font-weight: 500; }
   .gallery { padding: 70px 0; background: var(--surface); border-block: 1px solid var(--border); text-align: center; }
