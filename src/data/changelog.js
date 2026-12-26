@@ -1,5 +1,8 @@
-// Newest first. Add a new block at the top for each release.
+// History up to 1.6.2. Newer releases are read from GitHub automatically, so nothing needs adding here.
 export const changelog = [
+  { version: '1.6.2', changes: ['Moving copper glow on the welcome screen.'] },
+  { version: '1.6.1', changes: ['Animated waveform on the welcome screen.'] },
+  { version: '1.6.0', changes: ['Terms and Privacy agreement on first launch.', 'Links to both in About and Settings.'] },
   { version: '1.5.3', changes: ['Simpler Quality button.', 'Neural Engine is now called Speed boost.'] },
   {
     version: '1.5.2',

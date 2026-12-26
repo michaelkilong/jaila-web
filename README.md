@@ -7,7 +7,7 @@ Built with [Astro](https://astro.build). A product of eimi.software.
 | To change | Edit |
 | --- | --- |
 | Links, email, screenshots, menu | `src/data/site.js` |
-| Release notes (add on top) | `src/data/changelog.js` |
+| Release notes | Nothing here: edit `CHANGELOG.md` in the app repo |
 | A page's text | `src/pages/*.astro` |
 | Header, footer, waitlist | `src/components/` |
 | Colours and shared styles | `src/styles/global.css` |

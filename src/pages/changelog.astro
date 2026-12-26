@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { changelog } from '../data/changelog.js';
+import { site } from '../data/site.js';
+
+// Release notes come from the app's GitHub releases.
+const api = `${site.repo.replace('https://github.com/', 'https://api.github.com/repos/')}/releases?per_page=30`;
+---
+<Base title="Changelog" description="What changed in each version of the Jaila.Ai vocal remover app for Android.">
+  <div class="container">
+    <header class="page-head">
+      <h1>Changelog</h1>
+      <p>What changed in each version. <a href="/download/">Get the latest one</a>.</p>
+    </header>
+    <section class="section">
+      <div id="releases" data-api={api} data-known={JSON.stringify(changelog)}>
+        {changelog.map((r) => (
+          <article>
+            <h3>Version {r.version}</h3>
+            <ul>{r.changes.map((c) => <li>{c}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Adds releases that are on GitHub. If GitHub cannot be reached, the built-in list stays.
+  const box = document.getElementById('releases')!;
+  type Entry = { version: string; changes: string[] };
+
+  fetch(box.dataset.api!)
+    .then((res) => (res.ok ? res.json() : Promise.reject()))
+    .then((releases: { tag_name: string; body: string | null; draft: boolean; prerelease: boolean }[]) => {
+      const byVersion = new Map((JSON.parse(box.dataset.known!) as Entry[]).map((e) => [e.version, e.changes]));
+      for (const r of releases) {
+        if (r.draft || r.prerelease) continue;
+        const changes = (r.body ?? '').split('\n').map((l) => l.trim()).filter((l) => /^[-*] /.test(l)).map((l) => l.slice(2));
+        if (changes.length) byVersion.set(r.tag_name.replace(/^v/, ''), changes);
+      }
+      const newestFirst = [...byVersion].sort(([a], [b]) => b.localeCompare(a, undefined, { numeric: true }));
+      box.replaceChildren(...newestFirst.map(([version, changes]) => {
+        const article = document.createElement('article');
+        const title = document.createElement('h3');
+        title.textContent = `Version ${version}`;
+        const list = document.createElement('ul');
+        for (const c of changes) list.appendChild(document.createElement('li')).textContent = c;
+        article.append(title, list);
+        return article;
+      }));
+    })
+    .catch(() => {});
+</script>
+
+<style>
+  /* :global so that entries added by the script get the same style */
+  .section ul { margin-bottom: 8px; }
+  #releases :global(h3) { font-size: 18px; margin: 26px 0 8px; color: var(--sage); }
+  #releases :global(article:first-child h3) { margin-top: 0; }
+  #releases :global(ul) { padding-left: 22px; }
+</style>

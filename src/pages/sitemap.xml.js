@@ -1,5 +1,5 @@
 // Add new pages to this list.
-const pages = ['/', '/about/', '/download/', '/faq/', '/contact/', '/terms/', '/privacy/'];
+const pages = ['/', '/about/', '/download/', '/changelog/', '/faq/', '/contact/', '/terms/', '/privacy/'];
 
 export function GET({ site }) {
   const urls = pages.map((p) => `<url><loc>${new URL(p, site)}</loc></url>`).join('');

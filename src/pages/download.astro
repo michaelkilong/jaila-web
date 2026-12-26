@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import DownloadButton from '../components/DownloadButton.astro';
-import { changelog } from '../data/changelog.js';
 import { site } from '../data/site.js';
 ---
 <Base title="Download Vocal Remover APK for Android" description="Download the Jaila.Ai APK: a free offline vocal remover and karaoke maker for Android. See what changed in each version.">
@@ -20,16 +19,7 @@ import { site } from '../data/site.js';
     </section>
     <section class="section">
       <h2>What changed</h2>
-      {changelog.map((r) => (
-        <article>
-          <h3>Version {r.version}</h3>
-          <ul>{r.changes.map((c) => <li>{c}</li>)}</ul>
-        </article>
-      ))}
+      <p>See what is new in each version on the <a href="/changelog/">changelog page</a>.</p>
     </section>
   </div>
 </Base>
-
-<style>
-  h3 { font-size: 18px; margin: 26px 0 8px; color: var(--sage); }
-</style>
