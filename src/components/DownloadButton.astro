@@ -9,6 +9,7 @@ const host = new URL(site.url).host;
 <div class="hint" data-link={`${site.url}/download/`} data-file={site.download} hidden role="status">
   <p><strong class="title"></strong></p>
   <p class="text"></p>
+  <div class="bar" hidden><span></span></div>
   <div class="actions">
     <a class="chrome" href={`intent://${host}/download/#Intent;scheme=https;package=com.android.chrome;end`} hidden>Open in Chrome</a>
     <button type="button" class="copy" hidden>Copy link</button>
@@ -40,16 +41,10 @@ const host = new URL(site.url).host;
   ];
   const app = apps.find(([pattern]) => pattern.test(ua))?.[1];
 
-  // Ordinary Android browsers, only used to name them in the install tip.
-  const browser = /SamsungBrowser/i.test(ua) ? 'Samsung Internet'
-    : /Firefox/i.test(ua) ? 'Firefox'
-    : /EdgA/i.test(ua) ? 'Edge'
-    : /OPR\//i.test(ua) ? 'Opera'
-    : 'your browser';
-
   document.querySelectorAll<HTMLElement>('.hint').forEach((box) => {
     const part = <T extends HTMLElement = HTMLElement>(name: string) => box.querySelector<T>('.' + name)!;
     const copy = part('copy');
+    let timer = 0;
 
     box.previousElementSibling!.addEventListener('click', (e) => {
       let title: string;
@@ -74,12 +69,17 @@ const host = new URL(site.url).host;
         copy.hidden = false;
         part('anyway').hidden = false;
       } else {
-        // the download starts as usual; this only helps with installing
+        // The download starts as usual. A page cannot read the browser's download progress,
+        // so this is a moving bar that goes away once the browser has taken over.
         title = 'Downloading…';
-        text = `Open jaila-ai.apk when it finishes. If Android asks, allow ${browser} to install apps.`;
+        text = '';
+        part('bar').hidden = false;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => (box.hidden = true), 8000);
       }
       part('title').textContent = title;
       part('text').textContent = text;
+      part('text').hidden = !text;
       box.hidden = false;
       box.scrollIntoView({ block: 'nearest' });
     });
@@ -104,5 +104,8 @@ const host = new URL(site.url).host;
   .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; }
   .actions > * { margin-top: 6px; font: 600 14px 'Inter', sans-serif; color: var(--copper); text-decoration: underline;
     background: none; border: 0; cursor: pointer; }
-  .hint[hidden], .actions [hidden] { display: none; }
+  .bar { height: 6px; margin: 12px 0 4px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .bar span { display: block; width: 40%; height: 100%; border-radius: 3px; background: var(--copper); animation: slide 1.3s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+  .hint[hidden], .hint p[hidden], .bar[hidden], .actions [hidden] { display: none; }
 </style>
