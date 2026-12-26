@@ -1,5 +1,6 @@
 // Newest first. Add a new block at the top for each release.
 export const changelog = [
+  { version: '1.5.3', changes: ['Simpler Quality button.', 'Neural Engine is now called Speed boost.'] },
   {
     version: '1.5.2',
     changes: [
